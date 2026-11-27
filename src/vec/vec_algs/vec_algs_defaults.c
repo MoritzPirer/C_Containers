@@ -10,11 +10,11 @@
 #include "../../../inc/vec/vec_algs.h"
 
 
-bool vec_natural_condition_u64(const void *element, const void *data) {
+bool vec_condition_equals_u64(const void *element, const void *data) {
     return (*(size_t*) element == *(size_t*) data);
 }
 
-bool vec_natural_condition_32(const void* element, const void* data) {
+bool vec_condition_equals_32(const void* element, const void* data) {
     return (*(int*) element == *(int*) data);
 }
 

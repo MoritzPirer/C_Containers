@@ -9,7 +9,7 @@ TEST(test_givenEmptyVec_thenTargetIsNotFound) {
 
     size_t data = 0;
 
-    ASSERT_FALSE(vec_contains(&vec, vec_natural_condition_u64, &data), "target should not be contained") 
+    ASSERT_FALSE(vec_contains(&vec, vec_condition_equals_u64, &data), "target should not be contained") 
 
     return 0;
 }
@@ -24,7 +24,7 @@ TEST(test_givenVecWithoutTarget_thenTargetIsNotFound) {
         vec_push_back(&vec, &i);
     }
 
-    ASSERT_FALSE(vec_contains(&vec, vec_natural_condition_u64, &data), "target should not be contained") 
+    ASSERT_FALSE(vec_contains(&vec, vec_condition_equals_u64, &data), "target should not be contained") 
 
     return 0;
 }
@@ -39,7 +39,7 @@ TEST(test_givenVecWithTarget_thenTargetIsFound) {
 
     size_t data = 5;
 
-    ASSERT_TRUE(vec_contains(&vec, vec_natural_condition_u64, &data), "target should not be contained") 
+    ASSERT_TRUE(vec_contains(&vec, vec_condition_equals_u64, &data), "target should not be contained") 
 
     return 0;
 }
@@ -55,7 +55,7 @@ TEST(test_givenMultipleTargets_thenContainsIsTrue) {
     size_t data = 5;
     vec_push_back(&vec, &data);
 
-    ASSERT_TRUE(vec_contains(&vec, vec_natural_condition_u64, &data), "target should not be contained") 
+    ASSERT_TRUE(vec_contains(&vec, vec_condition_equals_u64, &data), "target should not be contained") 
 
     return 0;
 }

@@ -5,7 +5,7 @@ INIT_TEST_FILE()
 
 TEST(test_givenNullVec_thenReturnsError) {
     size_t index;
-    vec_status_t result = vec_find_first(NULL, vec_natural_condition_u64, &index, NULL); 
+    vec_status_t result = vec_find_first(NULL, vec_condition_equals_u64, &index, NULL); 
 
     ASSERT_EQUAL(VEC_ERROR_NULL, result, "find first should faile if NULL vec is given")
 
@@ -16,7 +16,7 @@ TEST(test_givenNullIndex_thenReturnsError) {
     vec_t vec;
     vec_init(&vec, 0, sizeof(size_t));
 
-    vec_status_t result = vec_find_first(&vec, vec_natural_condition_u64, NULL, NULL); 
+    vec_status_t result = vec_find_first(&vec, vec_condition_equals_u64, NULL, NULL); 
 
     ASSERT_EQUAL(VEC_ERROR_NULL, result, "find first should faile if NULL index is given")
 
@@ -30,7 +30,7 @@ TEST(test_givenEmptyVec_thenTargetIsNotFound) {
     size_t index;
     size_t data = 0;
 
-    vec_status_t result = vec_find_first(&vec, vec_natural_condition_u64, &index, &data); 
+    vec_status_t result = vec_find_first(&vec, vec_condition_equals_u64, &index, &data); 
 
     ASSERT_EQUAL(VEC_NOT_FOUND, result, "target should not be found on empty vec")
 
@@ -48,7 +48,7 @@ TEST(test_givenVecWithoutTarget_thenTargetIsNotFound) {
     size_t index;
     size_t data = 100;
 
-    vec_status_t result = vec_find_first(&vec, vec_natural_condition_u64, &index, &data); 
+    vec_status_t result = vec_find_first(&vec, vec_condition_equals_u64, &index, &data); 
 
     ASSERT_EQUAL(VEC_NOT_FOUND, result, "target should not be found in vec not containing target")
 
@@ -66,7 +66,7 @@ TEST(test_givenVecWithTarget_thenTargetIsFound) {
     size_t index;
     size_t data = 5;
 
-    vec_status_t result = vec_find_first(&vec, vec_natural_condition_u64, &index, &data); 
+    vec_status_t result = vec_find_first(&vec, vec_condition_equals_u64, &index, &data); 
 
     ASSERT_EQUAL(VEC_OK, result, "target should not be found in vec not containing target")
     ASSERT_EQUAL(5, index, "found index should match actual index")
@@ -86,7 +86,7 @@ TEST(test_givenMultipleTargets_thenContainsIsTrue) {
     size_t data = 5;
     vec_push_back(&vec, &data);
 
-    vec_status_t result = vec_find_first(&vec, vec_natural_condition_u64, &index, &data); 
+    vec_status_t result = vec_find_first(&vec, vec_condition_equals_u64, &index, &data); 
 
     ASSERT_EQUAL(VEC_OK, result, "target should not be found in vec not containing target")
     ASSERT_EQUAL(5, index, "found index should match first index")
@@ -105,24 +105,6 @@ int main(void) {
 }
 /*
 vec algs:
-
-any:
-- null
-- empty vec
-- exaclty one passes
-- all pass
-
-all:
-- null
-- empty vec
-- all but one pass
-- all pass
-
-none:
-- null
-- empty vec
-- one passes
-- none pass
 
 filter:
 - null
