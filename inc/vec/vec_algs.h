@@ -35,13 +35,25 @@ typedef void (*vec_transformation_t)(void* element, const void* data);
 /// @brief simple equality comparison for find algorithms (among others).
 ///     Usable if the data type of the vec can be converted to an unsigned 64 bit type
 /// @return true if element == data
-bool vec_natural_condition_64(const void* element, const void* data);
+bool vec_natural_condition_u64(const void* element, const void* data);
 
-/// TODO: rework needed
+/// @brief simple equality comparison for find algorithms (among others).
+///     Usable if the data type of the vec can be converted to signed 32 bit type
+/// @return true if element == data
+bool vec_natural_condition_32(const void* element, const void* data);
+
+
 /// @brief simple ordering for algorithms that need to compare elements.
-///     Usable if the data type of the vec can (meaningfully) be converted to a size_t (i.e. most built-in types)
+///     Usable if the data type of the vec can be converted to an unsigned 64 bit type
 /// @return a negative value if a < b, a positive value if a > b, 0 if a == b
-int vec_default_ordering(const void* a, const void* b);
+int vec_natural_ordering_u64(const void* a, const void* b);
+
+/// @brief simple ordering for algorithms that need to compare elements.
+///     Usable if the data type of the vec can be converted to a signed 32 bit type
+/// @return a negative value if a < b, a positive value if a > b, 0 if a == b
+int vec_natural_ordering_32(const void* a, const void* b);
+
+
 
 ///
 /// SEARCHING

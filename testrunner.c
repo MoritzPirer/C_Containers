@@ -149,8 +149,18 @@ int main(void)
     printf("\n========== TEST SUMMARY ==========\n");
     printf("Total:      %d Files\n", summary.total);
     printf(ANSI_COLOR_GREEN"Passed:     %d Files\n", summary.passed);
-    printf(ANSI_COLOR_YELLOW"Skipped:    %d Files\n", summary.skipped);
-    printf(ANSI_COLOR_RED"Failed:     %d Files\n", summary.failed);
+    if (summary.skipped > 0) {
+        printf(ANSI_COLOR_YELLOW"Skipped:    %d Files\n", summary.skipped);
+    }
+    else {
+        printf(ANSI_COLOR_RESET"Skipped:    %d Files\n", summary.skipped);
+    }
+    if (summary.failed > 0) {
+        printf(ANSI_COLOR_RED"Failed:     %d Files\n", summary.failed);
+    }
+    else {
+        printf(ANSI_COLOR_RESET"Failed:     %d Files\n", summary.failed);
+    }
     printf(ANSI_COLOR_RESET"==================================\n");
 
     if (summary.failed > 0) {

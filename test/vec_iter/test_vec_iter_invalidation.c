@@ -241,7 +241,7 @@ TEST(test_givenIterator_whenSort_thenIteratorIsInvalidated) {
     init_test_vec(&vec);
     vec_iter_init(&vec, &iter, 0);
 
-    vec_sort(&vec, vec_default_ordering);
+    vec_sort(&vec, vec_natural_ordering_u64);
 
     ASSERT_EQUAL(VEC_ITER_INVALID, vec_iter_next(&iter),
         "iterator should be invalidated after sort");
