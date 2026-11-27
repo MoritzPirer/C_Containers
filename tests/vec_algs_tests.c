@@ -11,7 +11,7 @@ void vec_algs_find_first_one_option(void) {
     }
     size_t temp;
     size_t target = 2;
-    vec_status_t res = vec_find_first(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_first(&d, vec_natural_condition_64, &temp, &target);
     
     ASSERT_INT_EQ("Finding existing element should return VEC_OK", VEC_OK, res);
     ASSERT_INT_EQ("Found value index should exactly match element location", 2, temp);
@@ -30,7 +30,7 @@ void vec_algs_find_first_two_options(void) {
     vec_push_back(&d, &temp);
 
     size_t target = 2;
-    vec_status_t res = vec_find_first(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_first(&d, vec_natural_condition_64, &temp, &target);
     
     ASSERT_INT_EQ("Finding existing item with multiple matches should return VEC_OK", VEC_OK, res);
     ASSERT_INT_EQ("find_first should locate the earliest matched index occurrence", 2, temp);
@@ -47,7 +47,7 @@ void vec_algs_find_first_no_option(void) {
     }
     size_t temp;
     size_t target = 15;
-    vec_status_t res = vec_find_first(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_first(&d, vec_natural_condition_64, &temp, &target);
     
     ASSERT_INT_EQ("Searching for out-of-bounds target must return VEC_NOT_FOUND", VEC_NOT_FOUND, res);
 
@@ -63,7 +63,7 @@ void vec_algs_find_last_one_option(void) {
     }
     size_t temp;
     size_t target = 2;
-    vec_status_t res = vec_find_last(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_last(&d, vec_natural_condition_64, &temp, &target);
     
     ASSERT_INT_EQ("Finding last unique element should return VEC_OK", VEC_OK, res);
     ASSERT_INT_EQ("Single item search position should resolve correctly", 2, temp);
@@ -82,7 +82,7 @@ void vec_algs_find_last_two_options(void) {
     vec_push_back(&d, &temp);
 
     size_t target = 2;
-    vec_status_t res = vec_find_last(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_last(&d, vec_natural_condition_64, &temp, &target);
     
     ASSERT_INT_EQ("Finding duplicate item last occurrence should return VEC_OK", VEC_OK, res);
     ASSERT_INT_EQ("find_last should track the highest indexed instance", 10, temp);
@@ -99,7 +99,7 @@ void vec_algs_find_last_no_option(void) {
     }
     size_t temp;
     size_t target = 15;
-    vec_status_t res = vec_find_last(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_last(&d, vec_natural_condition_64, &temp, &target);
     
     ASSERT_INT_EQ("Searching backwards for an absent target must return VEC_NOT_FOUND", VEC_NOT_FOUND, res);
 
@@ -111,8 +111,8 @@ void vec_algs_find_first_last_empty(void) {
     vec_init(&d, 0, sizeof(size_t));
     size_t temp = 1;
     
-    ASSERT_INT_EQ("find_first on cold empty vector must evaluate to VEC_NOT_FOUND", VEC_NOT_FOUND, vec_find_first(&d, vec_default_condition, &temp, &temp));
-    ASSERT_INT_EQ("find_last on cold empty vector must evaluate to VEC_NOT_FOUND", VEC_NOT_FOUND, vec_find_last(&d, vec_default_condition, &temp, &temp));
+    ASSERT_INT_EQ("find_first on cold empty vector must evaluate to VEC_NOT_FOUND", VEC_NOT_FOUND, vec_find_first(&d, vec_natural_condition_64, &temp, &temp));
+    ASSERT_INT_EQ("find_last on cold empty vector must evaluate to VEC_NOT_FOUND", VEC_NOT_FOUND, vec_find_last(&d, vec_natural_condition_64, &temp, &temp));
 
     vec_destroy(&d);
 }

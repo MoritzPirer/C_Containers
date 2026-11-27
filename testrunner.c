@@ -1,4 +1,3 @@
-
 #include <dirent.h>
 #include <errno.h>
 #include <limits.h>
@@ -14,9 +13,15 @@
 #define PATH_MAX 4096
 #endif
 
+#define ANSI_COLOR_GREEN    "\033[32m"
+#define ANSI_COLOR_YELLOW   "\033[33m"
+#define ANSI_COLOR_RED      "\033[31m"
+#define ANSI_COLOR_RESET    "\033[0m"
+
 typedef struct {
     int total;
     int passed;
+    int skipped;
     int failed;
 } TestSummary;
 
@@ -49,8 +54,10 @@ static int run_test(const char* path)
     }
 
     if (WIFEXITED(status) && WEXITSTATUS(status) == 0) {
-        printf("[PASS] %s\n", path);
         return 0;
+    }
+    if (WIFEXITED(status) && WEXITSTATUS(status) == 2) {
+        return 2;
     }
 
     if (WIFEXITED(status)) {
@@ -118,8 +125,12 @@ static void discover_tests(const char* directory, TestSummary* summary)
 
         summary->total++;
 
-        if (run_test(path) == 0) {
+        int result = run_test(path);
+        if (result == 0) {
             summary->passed++;
+        }
+        else if (result == 2) {
+            summary->skipped++;
         }
         else {
             summary->failed++;
@@ -136,10 +147,15 @@ int main(void)
     discover_tests(".", &summary);
 
     printf("\n========== TEST SUMMARY ==========\n");
-    printf("Total:  %d\n", summary.total);
-    printf("Passed: %d\n", summary.passed);
-    printf("Failed: %d\n", summary.failed);
-    printf("==================================\n");
+    printf("Total:      %d Files\n", summary.total);
+    printf(ANSI_COLOR_GREEN"Passed:     %d Files\n", summary.passed);
+    printf(ANSI_COLOR_YELLOW"Skipped:    %d Files\n", summary.skipped);
+    printf(ANSI_COLOR_RED"Failed:     %d Files\n", summary.failed);
+    printf(ANSI_COLOR_RESET"==================================\n");
+
+    if (summary.failed > 0) {
+        printf(ANSI_COLOR_RED"Warning: some files had failing tests!\n"ANSI_COLOR_RESET);
+    }
 
     return summary.failed == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }

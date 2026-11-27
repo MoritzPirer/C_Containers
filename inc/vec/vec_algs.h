@@ -33,10 +33,11 @@ typedef void (*vec_transformation_t)(void* element, const void* data);
 ///
 
 /// @brief simple equality comparison for find algorithms (among others).
-///     Usable if the data type of the vec can (meaningfully) be converted to a size_t (i.e. most built-in types)
+///     Usable if the data type of the vec can be converted to an unsigned 64 bit type
 /// @return true if element == data
-bool vec_default_condition(const void* element, const void* data);
+bool vec_natural_condition_64(const void* element, const void* data);
 
+/// TODO: rework needed
 /// @brief simple ordering for algorithms that need to compare elements.
 ///     Usable if the data type of the vec can (meaningfully) be converted to a size_t (i.e. most built-in types)
 /// @return a negative value if a < b, a positive value if a > b, 0 if a == b

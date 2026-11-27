@@ -9,10 +9,12 @@
 
 #include "../../../inc/vec/vec_algs.h"
 
-bool vec_default_condition(const void *element, const void *data) {
+
+bool vec_natural_condition_64(const void *element, const void *data) {
     return (*(size_t* )element == *(size_t* )data);
 }
 
+//TODO: handle overflow, alternatives for non-64 bit types
 int vec_default_ordering(const void *a, const void *b) {
     return (*(size_t* )a - *(size_t* )b);
 }

@@ -64,7 +64,7 @@ vec_status_t vec_swap(vec_t* self, vec_t* other);
 /// @return VEC_ERROR_NULL if original or copy was NULL,
 ///     VEC_ERROR_ALLOCATION if allocation failed,
 ///     VEC_OK otherwise
-vec_status_t vec_copy(const vec_t* original, vec_t* copy);
+vec_status_t vec_copy(const vec_t* original, vec_t* copy); ////
 
 /// @brief Copies all elements of other to the end of self. other is not modified and stays a
 ///     valid vec. Caller is responsible for ensuring self and other store the same datatype

@@ -46,8 +46,7 @@ typedef struct test_t_ {
 /// @brief runs all tests marked to be executed. Call once in main.
 #define RUN_TESTS() \
     printf("\n====================\n"); \
-    printf("Testing file \"%s\"\n", __FILE__); \
-    printf("====================\n\n"); \
+    printf("Testing file \"%s\"\n\n", __FILE__); \
     unsigned int failed = 0; \
     unsigned int skipped = 0; \
     for (unsigned int i = 0; i < test_count; i++) { \
@@ -66,17 +65,27 @@ typedef struct test_t_ {
             printf(ANSI_COLOR_GREEN"Test passed!\n\n"ANSI_COLOR_RESET); \
         } \
     } \
+    printf("\n========== FILE SUMMARY ==========\n"); \
+    printf("File %s\n", __FILE__); \
+    printf("Total:      %d\n", test_count); \
+    printf(ANSI_COLOR_GREEN"Passed:     %d\n", test_count - failed - skipped); \
+    printf(ANSI_COLOR_YELLOW"Skipped:    %d\n", skipped); \
+    printf(ANSI_COLOR_RED"Failed:     %d\n", failed); \
+    printf(ANSI_COLOR_RESET"==================================\n"); \
+    \
     if (failed > 0) { \
         printf("====================\n"); \
         printf(ANSI_COLOR_RED"File %s had %d failing test(s)!\n"ANSI_COLOR_RESET, __FILE__, failed); \
         printf("====================\n"); \
         return 1; \
     } \
-    printf("====================\n"); \
-    printf("Summary: %u passed, %u skipped, %u failed (%u total)\n", test_count - failed - skipped, skipped, failed, test_count); \
-    printf("====================\n"); \
     return 0;
 
+#define SKIP_RUN_TESTS() \
+    printf("\n====================\n"); \
+    printf(ANSI_COLOR_YELLOW"Skipping file \"%s\"\n"ANSI_COLOR_RESET, __FILE__); \
+    printf("====================\n\n"); \
+    return 2;
 
 /// @brief assert that expression is true
 /// @param expression an expression to assert
