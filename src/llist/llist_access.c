@@ -37,3 +37,36 @@ llist_status_t llist_set(llist_t* self, size_t index, const void* source) {
     memcpy(current->payload, source, self->item_size);
     return LLIST_OK;
 }
+
+
+llist_status_t llist_get_head(const llist_t* self, void* destination) {
+    return llist_get(self, 0, destination);
+}
+
+llist_status_t llist_set_head(llist_t* self, const void* source) {
+    return llist_set(self, 0, source);
+}
+
+llist_status_t llist_get_tail(const llist_t* self, void* destination) {
+    if (self == NULL) {
+        return LLIST_ERROR_NULL;
+    }
+
+    if (llist_is_empty(self)) {
+        return LLIST_ERROR_BOUNDS;
+    }
+
+    return llist_get(self, llist_size(self) - 1, destination);
+}
+
+llist_status_t llist_set_tail(llist_t* self, const void* source) {
+    if (self == NULL) {
+        return LLIST_ERROR_NULL;
+    }
+
+    if (llist_is_empty(self)) {
+        return LLIST_ERROR_BOUNDS;
+    }
+
+    return llist_set(self, llist_size(self) - 1, source);
+}

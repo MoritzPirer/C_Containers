@@ -1,18 +1,3 @@
-/*
-push back
-push front
-pop back
-pop front
-insert at index
-pop at index
-clear
-isempty
-size
-deep copy
-
-iterator
-*/
-
 #ifndef LLIST_H
 #define LLIST_H
 
@@ -102,7 +87,7 @@ llist_status_t llist_push_front(llist_t* self, const void* source);
 ///     LLIST_OK otherwise
 llist_status_t llist_pop_front(llist_t* self, void* destination);
 
-/// @brief Reads the element at position index into buffer
+/// @brief Reads the element at position index into destination
 /// @param self the llist to read from
 /// @param index the position to read from. The first element is 0
 /// @param buffer where to write the value that has been read. Caller must
@@ -122,10 +107,36 @@ llist_status_t llist_set(llist_t* self, size_t index, const void* source);
 
 //TODO insert, pop at index, clear
 
+/// @brief reads the element at index 0 into destination, equivalent to llist_get(self, 0, destination)
+/// @param self the llist to read from
+/// @param destination where to write the value to. Caller must guarantee that the buffer is valid until the function
+///     call returns
+/// @return LLIST_OK if read succeeded, LLIST_ERROR_NULL if self or destination were null,
+///     LLIST_ERROR_BOUNDS if list is empty
 llist_status_t llist_get_head(const llist_t* self, void* destination);
+
+/// @brief writes the value at source into the element at index 0, equivalent to llist_set(self, 0, source)
+/// @param self the llist to write to
+/// @param destination where to read the value from. Caller must guarantee that the buffer is valid until the function
+///     call returns
+/// @return LLIST_OK if write succeeded, LLIST_ERROR_NULL if self or destination were null,
+///     LLIST_ERROR_BOUNDS if list is empty
 llist_status_t llist_set_head(llist_t* self, const void* source);
 
+/// @brief reads the last element of the llist into destination, equivalent to llist_get(self, [size - 1], destination)
+/// @param self the llist to read from
+/// @param destination where to write the value to. Caller must guarantee that the buffer is valid until the function
+///     call returns
+/// @return LLIST_OK if read succeeded, LLIST_ERROR_NULL if self or destination were null,
+///     LLIST_ERROR_BOUNDS if list is empty
 llist_status_t llist_get_tail(const llist_t* self, void* destination);
+
+/// @brief writes the value at source into the last element of the llist, equivalent to llist_set(self, [size - 1], source)
+/// @param self the llist to write to
+/// @param destination where to read the value from. Caller must guarantee that the buffer is valid until the function
+///     call returns
+/// @return LLIST_OK if write succeeded, LLIST_ERROR_NULL if self or destination were null,
+///     LLIST_ERROR_BOUNDS if list is empty
 llist_status_t llist_set_tail(llist_t* self, const void* source);
 
 
