@@ -38,7 +38,7 @@ typedef enum vec_status_t_ {
 
 /// @brief initialize the given vec_t object
 /// @param self the vec to initialize
-/// @param initial_capacity the internal capacity to use internally. Avoids reallocation for populating the set
+/// @param initial_capacity the internal capacity to use initially. Avoids reallocation for populating the set
 /// @param element_size how large a single element is
 /// @return VEC_OK if everything is fine, VEC_ERROR_ALLOCATION if the resizing failed,
 ///     VEC_ERROR_INVALID if element_size is 0,

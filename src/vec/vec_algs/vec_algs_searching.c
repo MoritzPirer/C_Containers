@@ -5,6 +5,7 @@
 /// @date: 2026-01-06
 /// @author: Moritz Pirer
 ///
+#include <stdio.h>
 
 #include "../vec_internal.h"
 #include "../../../inc/vec/vec_algs.h"

@@ -11,7 +11,7 @@ void vec_algs_find_first_one_option(void) {
     }
     size_t temp;
     size_t target = 2;
-    vec_status_t res = vec_find_first(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_first(&d, vec_condition_equals_u64, &temp, &target);
     
     ASSERT_INT_EQ("Finding existing element should return VEC_OK", VEC_OK, res);
     ASSERT_INT_EQ("Found value index should exactly match element location", 2, temp);
@@ -30,7 +30,7 @@ void vec_algs_find_first_two_options(void) {
     vec_push_back(&d, &temp);
 
     size_t target = 2;
-    vec_status_t res = vec_find_first(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_first(&d, vec_condition_equals_u64, &temp, &target);
     
     ASSERT_INT_EQ("Finding existing item with multiple matches should return VEC_OK", VEC_OK, res);
     ASSERT_INT_EQ("find_first should locate the earliest matched index occurrence", 2, temp);
@@ -47,7 +47,7 @@ void vec_algs_find_first_no_option(void) {
     }
     size_t temp;
     size_t target = 15;
-    vec_status_t res = vec_find_first(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_first(&d, vec_condition_equals_u64, &temp, &target);
     
     ASSERT_INT_EQ("Searching for out-of-bounds target must return VEC_NOT_FOUND", VEC_NOT_FOUND, res);
 
@@ -63,7 +63,7 @@ void vec_algs_find_last_one_option(void) {
     }
     size_t temp;
     size_t target = 2;
-    vec_status_t res = vec_find_last(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_last(&d, vec_condition_equals_u64, &temp, &target);
     
     ASSERT_INT_EQ("Finding last unique element should return VEC_OK", VEC_OK, res);
     ASSERT_INT_EQ("Single item search position should resolve correctly", 2, temp);
@@ -82,7 +82,7 @@ void vec_algs_find_last_two_options(void) {
     vec_push_back(&d, &temp);
 
     size_t target = 2;
-    vec_status_t res = vec_find_last(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_last(&d, vec_condition_equals_u64, &temp, &target);
     
     ASSERT_INT_EQ("Finding duplicate item last occurrence should return VEC_OK", VEC_OK, res);
     ASSERT_INT_EQ("find_last should track the highest indexed instance", 10, temp);
@@ -99,7 +99,7 @@ void vec_algs_find_last_no_option(void) {
     }
     size_t temp;
     size_t target = 15;
-    vec_status_t res = vec_find_last(&d, vec_default_condition, &temp, &target);
+    vec_status_t res = vec_find_last(&d, vec_condition_equals_u64, &temp, &target);
     
     ASSERT_INT_EQ("Searching backwards for an absent target must return VEC_NOT_FOUND", VEC_NOT_FOUND, res);
 
@@ -111,8 +111,8 @@ void vec_algs_find_first_last_empty(void) {
     vec_init(&d, 0, sizeof(size_t));
     size_t temp = 1;
     
-    ASSERT_INT_EQ("find_first on cold empty vector must evaluate to VEC_NOT_FOUND", VEC_NOT_FOUND, vec_find_first(&d, vec_default_condition, &temp, &temp));
-    ASSERT_INT_EQ("find_last on cold empty vector must evaluate to VEC_NOT_FOUND", VEC_NOT_FOUND, vec_find_last(&d, vec_default_condition, &temp, &temp));
+    ASSERT_INT_EQ("find_first on cold empty vector must evaluate to VEC_NOT_FOUND", VEC_NOT_FOUND, vec_find_first(&d, vec_condition_equals_u64, &temp, &temp));
+    ASSERT_INT_EQ("find_last on cold empty vector must evaluate to VEC_NOT_FOUND", VEC_NOT_FOUND, vec_find_last(&d, vec_condition_equals_u64, &temp, &temp));
 
     vec_destroy(&d);
 }
@@ -126,7 +126,7 @@ void vec_algs_binary_search_simple(void) {
     }
     size_t temp;
     size_t target = 2;
-    vec_status_t res = vec_binary_search(&d, vec_default_ordering, &temp, &target);
+    vec_status_t res = vec_binary_search(&d, vec_natural_ordering_u64, &temp, &target);
     
     ASSERT_INT_EQ("Binary searching sorted range should return VEC_OK", VEC_OK, res);
     ASSERT_INT_EQ("Binary search should yield the precise target location", 2, temp);
@@ -140,7 +140,7 @@ void vec_algs_binary_search_empty(void) {
 
     size_t temp;
     size_t target = 2;
-    vec_status_t res = vec_binary_search(&d, vec_default_ordering, &temp, &target);
+    vec_status_t res = vec_binary_search(&d, vec_natural_ordering_u64, &temp, &target);
     
     ASSERT_INT_EQ("Binary search over an empty layout must yield VEC_NOT_FOUND", VEC_NOT_FOUND, res);
 
@@ -157,7 +157,7 @@ void vec_algs_binary_search_small(void) {
 
     size_t temp;
     size_t target = 2;
-    vec_status_t res = vec_binary_search(&d, vec_default_ordering, &temp, &target);
+    vec_status_t res = vec_binary_search(&d, vec_natural_ordering_u64, &temp, &target);
     
     ASSERT_INT_EQ("Binary searching bounded micro-range should return VEC_OK", VEC_OK, res);
     ASSERT_INT_EQ("Target index location match inside tiny array must be accurate", 2, temp);
@@ -173,7 +173,7 @@ void vec_algs_is_sorted_asc_simple(void) {
         vec_push_back(&d, &i);
     }
 
-    ASSERT_TRUE("Sequential loop increments must resolve as sorted ascending", vec_is_sorted_asc(&d, vec_default_ordering));
+    ASSERT_TRUE("Sequential loop increments must resolve as sorted ascending", vec_is_sorted_asc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -182,7 +182,7 @@ void vec_algs_is_sorted_empty(void) {
     vec_t d;
     vec_init(&d, 0, sizeof(size_t));
 
-    ASSERT_TRUE("Empty structure collection evaluates to vacuously sorted", vec_is_sorted_asc(&d, vec_default_ordering));
+    ASSERT_TRUE("Empty structure collection evaluates to vacuously sorted", vec_is_sorted_asc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -195,7 +195,7 @@ void vec_algs_is_sorted_asc_all_same(void) {
         vec_push_back(&d, &val);
     }
 
-    ASSERT_TRUE("A uniform constant series should qualify as sorted ascending", vec_is_sorted_asc(&d, vec_default_ordering));
+    ASSERT_TRUE("A uniform constant series should qualify as sorted ascending", vec_is_sorted_asc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -208,7 +208,7 @@ void vec_algs_is_sorted_asc_false(void) {
         vec_push_back(&d, &i);
     }
 
-    ASSERT_FALSE("Strict descending input profile must fail ascending verification checks", vec_is_sorted_asc(&d, vec_default_ordering));
+    ASSERT_FALSE("Strict descending input profile must fail ascending verification checks", vec_is_sorted_asc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -221,7 +221,7 @@ void vec_algs_is_sorted_desc_simple(void) {
         vec_push_back(&d, &i);
     }
 
-    ASSERT_TRUE("Iterative array step decrements should track cleanly as sorted descending", vec_is_sorted_desc(&d, vec_default_ordering));
+    ASSERT_TRUE("Iterative array step decrements should track cleanly as sorted descending", vec_is_sorted_desc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -234,7 +234,7 @@ void vec_algs_is_sorted_desc_all_same(void) {
         vec_push_back(&d, &val);
     }
 
-    ASSERT_TRUE("A uniform constant series should qualify as sorted descending", vec_is_sorted_desc(&d, vec_default_ordering));
+    ASSERT_TRUE("A uniform constant series should qualify as sorted descending", vec_is_sorted_desc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -247,7 +247,7 @@ void vec_algs_is_sorted_desc_false(void) {
         vec_push_back(&d, &i);
     }
 
-    ASSERT_FALSE("Standard ascending sequences must fail descending validation sweeps", vec_is_sorted_desc(&d, vec_default_ordering));
+    ASSERT_FALSE("Standard ascending sequences must fail descending validation sweeps", vec_is_sorted_desc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -413,7 +413,7 @@ void vec_algs_get_intersection_basic(void) {
         vec_push_back(&b, &bv[i]);
     }
 
-    ASSERT_INT_EQ("Intersecting overlapping standard data sets returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Intersecting overlapping standard data sets returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_natural_ordering_u64, &out));
     ASSERT_INT_EQ("Overlapping set items sizing outcome metric tracking", 3, vec_size(&out));
 
     int expected[] = {3, 4, 5};
@@ -441,7 +441,7 @@ void vec_algs_get_intersection_none(void) {
         vec_push_back(&b, &bv[i]);
     }
 
-    ASSERT_INT_EQ("Intersecting disjoint arrays returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Intersecting disjoint arrays returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_natural_ordering_u64, &out));
     ASSERT_TRUE("Disjoint collections must evaluate to empty output sets", vec_is_empty(&out));
 
     vec_destroy(&a);
@@ -457,7 +457,7 @@ void vec_algs_get_intersection_left_empty(void) {
     int v = 1;
     vec_push_back(&b, &v);
 
-    ASSERT_INT_EQ("Evaluating intersection configurations where left side is zeroed returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Evaluating intersection configurations where left side is zeroed returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_natural_ordering_u64, &out));
     ASSERT_TRUE("Intersections involving a clean empty baseline side remain empty", vec_is_empty(&out));
 
     vec_destroy(&a);
@@ -470,7 +470,7 @@ void vec_algs_get_intersection_both_empty(void) {
     vec_init(&a, 0, sizeof(int));
     vec_init(&b, 0, sizeof(int));
 
-    ASSERT_INT_EQ("Evaluating double blank cross-intersections returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Evaluating double blank cross-intersections returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_natural_ordering_u64, &out));
     ASSERT_TRUE("Intersection of dual empty parameters remains strictly empty", vec_is_empty(&out));
 
     vec_destroy(&a);
@@ -489,7 +489,7 @@ void vec_algs_get_intersection_with_duplicates(void) {
     for (int i = 0; i < 6; i++) vec_push_back(&a, &av[i]);
     for (int i = 0; i < 4; i++) vec_push_back(&b, &bv[i]);
 
-    ASSERT_INT_EQ("Intersecting elements carrying overlapping multiplicities returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Intersecting elements carrying overlapping multiplicities returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_natural_ordering_u64, &out));
     ASSERT_INT_EQ("Intersection sizing for nested array multi-matches", 2, vec_size(&out));
 
     int e0, e1;
@@ -516,7 +516,7 @@ void vec_algs_get_intersection_identical(void) {
         vec_push_back(&b, &v[i]);
     }
 
-    ASSERT_INT_EQ("Intersecting perfectly mirroring matching layouts returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Intersecting perfectly mirroring matching layouts returns VEC_OK", VEC_OK, vec_get_intersection(&a, &b, vec_natural_ordering_u64, &out));
     ASSERT_INT_EQ("Intersection count tracking over identical arrays must equal source parameters", 3, vec_size(&out));
 
     vec_destroy(&a);
@@ -528,9 +528,9 @@ void vec_algs_get_intersection_null_args(void) {
     vec_t a;
     vec_init(&a, 0, sizeof(int));
 
-    ASSERT_INT_EQ("Passing NULL into input parameter 1 returns error token", VEC_ERROR_NULL, vec_get_intersection(NULL, &a, vec_default_ordering, &a));
-    ASSERT_INT_EQ("Passing NULL into input parameter 2 returns error token", VEC_ERROR_NULL, vec_get_intersection(&a, NULL, vec_default_ordering, &a));
-    ASSERT_INT_EQ("Passing NULL into allocation target parameter 3 returns error token", VEC_ERROR_NULL, vec_get_intersection(&a, &a, vec_default_ordering, NULL));
+    ASSERT_INT_EQ("Passing NULL into input parameter 1 returns error token", VEC_ERROR_NULL, vec_get_intersection(NULL, &a, vec_natural_ordering_u64, &a));
+    ASSERT_INT_EQ("Passing NULL into input parameter 2 returns error token", VEC_ERROR_NULL, vec_get_intersection(&a, NULL, vec_natural_ordering_u64, &a));
+    ASSERT_INT_EQ("Passing NULL into allocation target parameter 3 returns error token", VEC_ERROR_NULL, vec_get_intersection(&a, &a, vec_natural_ordering_u64, NULL));
 
     vec_destroy(&a);
 }
@@ -548,7 +548,7 @@ void vec_algs_get_intersection_unsorted_input(void) {
         vec_push_back(&b, &bv[i]);
     }
 
-    ASSERT_INT_EQ("Running intersections over unsorted sets must cause input state faults", VEC_ERROR_INVALID, vec_get_intersection(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Running intersections over unsorted sets must cause input state faults", VEC_ERROR_INVALID, vec_get_intersection(&a, &b, vec_natural_ordering_u64, &out));
 
     vec_destroy(&a);
     vec_destroy(&b);
@@ -567,7 +567,7 @@ void vec_algs_get_intersection_descending(void) {
         vec_push_back(&right, &rv[i]);
     }
 
-    ASSERT_INT_EQ("Executing set intersections configured under descending layouts returns VEC_OK", VEC_OK, vec_get_intersection(&left, &right, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Executing set intersections configured under descending layouts returns VEC_OK", VEC_OK, vec_get_intersection(&left, &right, vec_natural_ordering_u64, &out));
     ASSERT_INT_EQ("Descending intersection tracking count configuration bounds", 2, vec_size(&out));
 
     int v0, v1;
@@ -595,7 +595,7 @@ void vec_algs_get_union_basic(void) {
         vec_push_back(&b, &bv[i]);
     }
 
-    ASSERT_INT_EQ("Merging standard sets together via union operations returns VEC_OK", VEC_OK, vec_get_union(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Merging standard sets together via union operations returns VEC_OK", VEC_OK, vec_get_union(&a, &b, vec_natural_ordering_u64, &out));
     ASSERT_INT_EQ("Standard distinct combined values size checks out", 7, vec_size(&out));
 
     int expected[] = {1, 2, 3, 4, 5, 6, 7};
@@ -618,7 +618,7 @@ void vec_algs_get_union_left_empty(void) {
     int v = 1;
     vec_push_back(&b, &v);
 
-    ASSERT_INT_EQ("Executing empty-set union wrappers returns VEC_OK", VEC_OK, vec_get_union(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Executing empty-set union wrappers returns VEC_OK", VEC_OK, vec_get_union(&a, &b, vec_natural_ordering_u64, &out));
     ASSERT_FALSE("Union merge against a populating set cannot pass up as empty layout", vec_is_empty(&out));
 
     v = 0;
@@ -635,7 +635,7 @@ void vec_algs_get_union_both_empty(void) {
     vec_init(&a, 0, sizeof(int));
     vec_init(&b, 0, sizeof(int));
 
-    ASSERT_INT_EQ("Executing master double empty set combination sweeps returns VEC_OK", VEC_OK, vec_get_union(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Executing master double empty set combination sweeps returns VEC_OK", VEC_OK, vec_get_union(&a, &b, vec_natural_ordering_u64, &out));
     ASSERT_TRUE("Combined space tracking across empty arrays must evaluate to blank output", vec_is_empty(&out));
 
     vec_destroy(&a);
@@ -654,7 +654,7 @@ void vec_algs_get_union_with_duplicates(void) {
     for (int i = 0; i < 6; i++) vec_push_back(&a, &av[i]);
     for (int i = 0; i < 4; i++) vec_push_back(&b, &bv[i]);
 
-    ASSERT_INT_EQ("Executing union combinations over multiple repetitive layers returns VEC_OK", VEC_OK, vec_get_union(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Executing union combinations over multiple repetitive layers returns VEC_OK", VEC_OK, vec_get_union(&a, &b, vec_natural_ordering_u64, &out));
     ASSERT_INT_EQ("Union output structural processing filters duplicates away to unique layout counts", 4, vec_size(&out));
 
     int expected[] = {1, 2, 3, 4};
@@ -681,7 +681,7 @@ void vec_algs_get_union_identical(void) {
         vec_push_back(&b, &v[i]);
     }
 
-    ASSERT_INT_EQ("Merging perfectly matching array mirror ranges via union layers returns VEC_OK", VEC_OK, vec_get_union(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Merging perfectly matching array mirror ranges via union layers returns VEC_OK", VEC_OK, vec_get_union(&a, &b, vec_natural_ordering_u64, &out));
     ASSERT_INT_EQ("Union output size constraint boundaries over mirroring elements", 3, vec_size(&out));
 
     int expected[] = {1, 2, 3};
@@ -700,9 +700,9 @@ void vec_algs_get_union_null_args(void) {
     vec_t a;
     vec_init(&a, 0, sizeof(int));
 
-    ASSERT_INT_EQ("Union invocation carrying parameter 1 NULL configuration failures", VEC_ERROR_NULL, vec_get_union(NULL, &a, vec_default_ordering, &a));
-    ASSERT_INT_EQ("Union invocation carrying parameter 2 NULL configuration failures", VEC_ERROR_NULL, vec_get_union(&a, NULL, vec_default_ordering, &a));
-    ASSERT_INT_EQ("Union invocation carrying parameter 3 NULL target context allocations", VEC_ERROR_NULL, vec_get_union(&a, &a, vec_default_ordering, NULL));
+    ASSERT_INT_EQ("Union invocation carrying parameter 1 NULL configuration failures", VEC_ERROR_NULL, vec_get_union(NULL, &a, vec_natural_ordering_u64, &a));
+    ASSERT_INT_EQ("Union invocation carrying parameter 2 NULL configuration failures", VEC_ERROR_NULL, vec_get_union(&a, NULL, vec_natural_ordering_u64, &a));
+    ASSERT_INT_EQ("Union invocation carrying parameter 3 NULL target context allocations", VEC_ERROR_NULL, vec_get_union(&a, &a, vec_natural_ordering_u64, NULL));
 
     vec_destroy(&a);
 }
@@ -720,7 +720,7 @@ void vec_algs_get_union_unsorted_input(void) {
         vec_push_back(&b, &bv[i]);
     }
 
-    ASSERT_INT_EQ("Processing mathematical union sets across unsorted inputs triggers structural runtime failure", VEC_ERROR_INVALID, vec_get_union(&a, &b, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Processing mathematical union sets across unsorted inputs triggers structural runtime failure", VEC_ERROR_INVALID, vec_get_union(&a, &b, vec_natural_ordering_u64, &out));
 
     vec_destroy(&a);
     vec_destroy(&b);
@@ -739,7 +739,7 @@ void vec_algs_get_union_descending(void) {
         vec_push_back(&right, &rv[i]);
     }
 
-    ASSERT_INT_EQ("Merging sets defined down descending sequential tracks returns VEC_OK", VEC_OK, vec_get_union(&left, &right, vec_default_ordering, &out));
+    ASSERT_INT_EQ("Merging sets defined down descending sequential tracks returns VEC_OK", VEC_OK, vec_get_union(&left, &right, vec_natural_ordering_u64, &out));
     ASSERT_INT_EQ("Combined size total output tracking footprint under descending rules", 8, vec_size(&out));
 
     int expected[] = {9, 8, 7, 6, 5, 4, 3, 1};
@@ -763,7 +763,7 @@ void vec_algs_is_unique_simple(void) {
         vec_push_back(&d, &i);
     }
 
-    ASSERT_TRUE("Unique sequential series must evaluate positively under verification sweeps", vec_is_unique(&d, vec_default_ordering));
+    ASSERT_TRUE("Unique sequential series must evaluate positively under verification sweeps", vec_is_unique(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -778,7 +778,7 @@ void vec_algs_is_unique_false(void) {
     size_t i = 9;
     vec_push_back(&d, &i);
 
-    ASSERT_FALSE("Appending duplicate item states manually must break uniqueness status evaluations", vec_is_unique(&d, vec_default_ordering));
+    ASSERT_FALSE("Appending duplicate item states manually must break uniqueness status evaluations", vec_is_unique(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -787,7 +787,7 @@ void vec_algs_is_unique_empty(void) {
     vec_t d;
     vec_init(&d, 0, sizeof(size_t));
 
-    ASSERT_TRUE("Blank array fields register as uniquely allocated collections by default", vec_is_unique(&d, vec_default_ordering));
+    ASSERT_TRUE("Blank array fields register as uniquely allocated collections by default", vec_is_unique(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -801,7 +801,7 @@ void vec_algs_is_unique_all_same(void) {
         vec_push_back(&d, &a);
     }
 
-    ASSERT_FALSE("Homogeneous uniform content sets must fail uniqueness verification checks", vec_is_unique(&d, vec_default_ordering));
+    ASSERT_FALSE("Homogeneous uniform content sets must fail uniqueness verification checks", vec_is_unique(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -817,8 +817,8 @@ void vec_algs_get_unique_simple(void) {
     }
 
     vec_t e;
-    ASSERT_INT_EQ("Deduplicating standard variable arrays into target outputs returns VEC_OK", VEC_OK, vec_get_unique(&d, vec_default_ordering, &e));
-    ASSERT_TRUE("Deduplicated array output metrics verify as uniquely populated structures", vec_is_unique(&e, vec_default_ordering));
+    ASSERT_INT_EQ("Deduplicating standard variable arrays into target outputs returns VEC_OK", VEC_OK, vec_get_unique(&d, vec_natural_ordering_u64, &e));
+    ASSERT_TRUE("Deduplicated array output metrics verify as uniquely populated structures", vec_is_unique(&e, vec_natural_ordering_u64));
 
     vec_destroy(&d);
     vec_destroy(&e);
@@ -834,8 +834,8 @@ void vec_algs_get_unique_all_same(void) {
     }
 
     vec_t e;
-    ASSERT_INT_EQ("Deduplicating continuous overlapping data blocks returns VEC_OK", VEC_OK, vec_get_unique(&d, vec_default_ordering, &e));
-    ASSERT_TRUE("Condensed duplicate collections are transformed down to distinct elements sets", vec_is_unique(&e, vec_default_ordering));
+    ASSERT_INT_EQ("Deduplicating continuous overlapping data blocks returns VEC_OK", VEC_OK, vec_get_unique(&d, vec_natural_ordering_u64, &e));
+    ASSERT_TRUE("Condensed duplicate collections are transformed down to distinct elements sets", vec_is_unique(&e, vec_natural_ordering_u64));
 
     vec_destroy(&d);
     vec_destroy(&e);
@@ -850,8 +850,8 @@ void vec_algs_get_unique_already_unique(void) {
     }
 
     vec_t e;
-    ASSERT_INT_EQ("Isolating records over pre-sorted clear baseline arrays returns VEC_OK", VEC_OK, vec_get_unique(&d, vec_default_ordering, &e));
-    ASSERT_TRUE("Running deduplication routines across fine configurations sustains unique identity flags", vec_is_unique(&e, vec_default_ordering));
+    ASSERT_INT_EQ("Isolating records over pre-sorted clear baseline arrays returns VEC_OK", VEC_OK, vec_get_unique(&d, vec_natural_ordering_u64, &e));
+    ASSERT_TRUE("Running deduplication routines across fine configurations sustains unique identity flags", vec_is_unique(&e, vec_natural_ordering_u64));
 
     vec_destroy(&d);
     vec_destroy(&e);
@@ -861,8 +861,8 @@ void vec_algs_sort_empty(void) {
     vec_t d;
     vec_init(&d, 0, sizeof(int));
 
-    ASSERT_INT_EQ("Sorting clear unallocated arrays returns VEC_OK", VEC_OK, vec_sort(&d, vec_default_ordering));
-    ASSERT_TRUE("Blank collections naturally pass sorting checks afterwards", vec_is_sorted_asc(&d, vec_default_ordering));
+    ASSERT_INT_EQ("Sorting clear unallocated arrays returns VEC_OK", VEC_OK, vec_sort(&d, vec_natural_ordering_u64));
+    ASSERT_TRUE("Blank collections naturally pass sorting checks afterwards", vec_is_sorted_asc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -874,8 +874,8 @@ void vec_algs_sort_single(void) {
     int x = 42;
     vec_push_back(&d, &x);
 
-    ASSERT_INT_EQ("Sorting micro layouts containing single elements returns VEC_OK", VEC_OK, vec_sort(&d, vec_default_ordering));
-    ASSERT_TRUE("Isolated items check out perfectly as sorted parameters", vec_is_sorted_asc(&d, vec_default_ordering));
+    ASSERT_INT_EQ("Sorting micro layouts containing single elements returns VEC_OK", VEC_OK, vec_sort(&d, vec_natural_ordering_u64));
+    ASSERT_TRUE("Isolated items check out perfectly as sorted parameters", vec_is_sorted_asc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -888,8 +888,8 @@ void vec_algs_sort_already_sorted(void) {
         vec_push_back(&d, &i);
     }
 
-    ASSERT_INT_EQ("Running sort passes against pre-ordered items returns VEC_OK", VEC_OK, vec_sort(&d, vec_default_ordering));
-    ASSERT_TRUE("Pre-sorted arrays must sustain chronological validity layout flags", vec_is_sorted_asc(&d, vec_default_ordering));
+    ASSERT_INT_EQ("Running sort passes against pre-ordered items returns VEC_OK", VEC_OK, vec_sort(&d, vec_natural_ordering_u64));
+    ASSERT_TRUE("Pre-sorted arrays must sustain chronological validity layout flags", vec_is_sorted_asc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -902,8 +902,8 @@ void vec_algs_sort_reverse(void) {
         vec_push_back(&d, &i);
     }
 
-    ASSERT_INT_EQ("Sorting back-to-front inverted array parameters returns VEC_OK", VEC_OK, vec_sort(&d, vec_default_ordering));
-    ASSERT_TRUE("Inverted layouts are correctly transformed up to ordered states", vec_is_sorted_asc(&d, vec_default_ordering));
+    ASSERT_INT_EQ("Sorting back-to-front inverted array parameters returns VEC_OK", VEC_OK, vec_sort(&d, vec_natural_ordering_u64));
+    ASSERT_TRUE("Inverted layouts are correctly transformed up to ordered states", vec_is_sorted_asc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -917,8 +917,8 @@ void vec_algs_sort_with_duplicates(void) {
         vec_push_back(&d, &values[i]);
     }
 
-    ASSERT_INT_EQ("Sorting records mixed with overlapping duplicate entries returns VEC_OK", VEC_OK, vec_sort(&d, vec_default_ordering));
-    ASSERT_TRUE("Arrays layered with duplicates must resolve into contiguous ascending subsets", vec_is_sorted_asc(&d, vec_default_ordering));
+    ASSERT_INT_EQ("Sorting records mixed with overlapping duplicate entries returns VEC_OK", VEC_OK, vec_sort(&d, vec_natural_ordering_u64));
+    ASSERT_TRUE("Arrays layered with duplicates must resolve into contiguous ascending subsets", vec_is_sorted_asc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -932,8 +932,8 @@ void vec_algs_sort_random_small(void) {
         vec_push_back(&d, &values[i]);
     }
 
-    ASSERT_INT_EQ("Sorting completely scrambled random layouts returns VEC_OK", VEC_OK, vec_sort(&d, vec_default_ordering));
-    ASSERT_TRUE("Scrambled configurations must unify under strict ordering validation checks", vec_is_sorted_asc(&d, vec_default_ordering));
+    ASSERT_INT_EQ("Sorting completely scrambled random layouts returns VEC_OK", VEC_OK, vec_sort(&d, vec_natural_ordering_u64));
+    ASSERT_TRUE("Scrambled configurations must unify under strict ordering validation checks", vec_is_sorted_asc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
@@ -947,13 +947,13 @@ void vec_algs_sort_all_equal(void) {
         vec_push_back(&d, &x);
     }
 
-    ASSERT_INT_EQ("Sorting homogeneous clusters of identical variables returns VEC_OK", VEC_OK, vec_sort(&d, vec_default_ordering));
-    ASSERT_TRUE("Constant structural components fulfill sorting requirements safely", vec_is_sorted_asc(&d, vec_default_ordering));
+    ASSERT_INT_EQ("Sorting homogeneous clusters of identical variables returns VEC_OK", VEC_OK, vec_sort(&d, vec_natural_ordering_u64));
+    ASSERT_TRUE("Constant structural components fulfill sorting requirements safely", vec_is_sorted_asc(&d, vec_natural_ordering_u64));
 
     vec_destroy(&d);
 }
 
-void vec_algs_tests() {
+void vec_algs_tests(void) {
     printf("--- RUNNING EXTENDED VECTOR TESTS ---\n");
 
     RUN_TEST(vec_algs_find_first_one_option);

@@ -24,7 +24,7 @@ typedef bool (*vec_condition_t)(const void* element, const void* data);
 ///     to uphold the time complexity specified for each algorithm
 typedef int (*vec_ordering_t)(const void* a, const void* b);
 
-/// @brief used by vecTransform. May change the element in-place. Should not change the dataype of
+/// @brief used by vec_transform. May change the element in-place. Should not change the dataype of
 ///     the vec, although that is not enforced as long as the element size stays the same. data can
 ///     be used to pass in additional date (for easier reuse of functions)
 typedef void (*vec_transformation_t)(void* element, const void* data);
@@ -33,14 +33,27 @@ typedef void (*vec_transformation_t)(void* element, const void* data);
 ///
 
 /// @brief simple equality comparison for find algorithms (among others).
-///     Usable if the data type of the vec can (meaningfully) be converted to a size_t (i.e. most built-in types)
+///     Usable if the data type of the vec can be converted to an unsigned 64 bit type
 /// @return true if element == data
-bool vec_default_condition(const void* element, const void* data);
+bool vec_condition_equals_u64(const void* element, const void* data);
+
+/// @brief simple equality comparison for find algorithms (among others).
+///     Usable if the data type of the vec can be converted to signed 32 bit type
+/// @return true if element == data
+bool vec_condition_equals_32(const void* element, const void* data);
+
 
 /// @brief simple ordering for algorithms that need to compare elements.
-///     Usable if the data type of the vec can (meaningfully) be converted to a size_t (i.e. most built-in types)
+///     Usable if the data type of the vec can be converted to an unsigned 64 bit type
 /// @return a negative value if a < b, a positive value if a > b, 0 if a == b
-int vec_default_ordering(const void* a, const void* b);
+int vec_natural_ordering_u64(const void* a, const void* b);
+
+/// @brief simple ordering for algorithms that need to compare elements.
+///     Usable if the data type of the vec can be converted to a signed 32 bit type
+/// @return a negative value if a < b, a positive value if a > b, 0 if a == b
+int vec_natural_ordering_32(const void* a, const void* b);
+
+
 
 ///
 /// SEARCHING
