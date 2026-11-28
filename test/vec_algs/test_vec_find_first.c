@@ -104,20 +104,6 @@ int main(void) {
     RUN_TESTS()
 }
 /*
-vec algs:
-
-filter:
-- null
-- empty input
-- all convert
-- non convert
-- some convert
-
-transform
-- null
-- empty
-- happy path
-
 ranges
 - null
 - step away

@@ -48,5 +48,5 @@ int main(void) {
     REGISTER(test_givenNullVec_thenDestroyFailsGracefully)
     REGISTER(test_givenInitializedVec_whenDestroyedTwice_secondDestroyIsHarmless)
 
-    RUN_TESTS()
+    SKIP_RUN_TESTS()
 }

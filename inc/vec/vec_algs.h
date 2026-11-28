@@ -24,7 +24,7 @@ typedef bool (*vec_condition_t)(const void* element, const void* data);
 ///     to uphold the time complexity specified for each algorithm
 typedef int (*vec_ordering_t)(const void* a, const void* b);
 
-/// @brief used by vecTransform. May change the element in-place. Should not change the dataype of
+/// @brief used by vec_transform. May change the element in-place. Should not change the dataype of
 ///     the vec, although that is not enforced as long as the element size stays the same. data can
 ///     be used to pass in additional date (for easier reuse of functions)
 typedef void (*vec_transformation_t)(void* element, const void* data);

@@ -6,6 +6,9 @@ llist_status_t llist_init(llist_t* self, size_t element_size) {
     if (self == NULL) {
         return LLIST_ERROR_NULL;
     }
+    if (element_size == 0) {
+        return LLIST_ERROR_INVALID;
+    }
 
     self->size = 0;
     self->item_size = element_size;

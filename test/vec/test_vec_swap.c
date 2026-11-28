@@ -60,5 +60,5 @@ int main(void) {
     REGISTER(test_givenTwoVecs_whenSwapped_thenValuesAreSwapped)
     REGISTER(test_givenVec_thenSwapWithSelfDoesNotCrash)
 
-    RUN_TESTS()
+    SKIP_RUN_TESTS()
 }

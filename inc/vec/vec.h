@@ -38,7 +38,7 @@ typedef enum vec_status_t_ {
 
 /// @brief initialize the given vec_t object
 /// @param self the vec to initialize
-/// @param initial_capacity the internal capacity to use internally. Avoids reallocation for populating the set
+/// @param initial_capacity the internal capacity to use initially. Avoids reallocation for populating the set
 /// @param element_size how large a single element is
 /// @return VEC_OK if everything is fine, VEC_ERROR_ALLOCATION if the resizing failed,
 ///     VEC_ERROR_INVALID if element_size is 0,
@@ -64,7 +64,7 @@ vec_status_t vec_swap(vec_t* self, vec_t* other);
 /// @return VEC_ERROR_NULL if original or copy was NULL,
 ///     VEC_ERROR_ALLOCATION if allocation failed,
 ///     VEC_OK otherwise
-vec_status_t vec_copy(const vec_t* original, vec_t* copy); ////
+vec_status_t vec_copy(const vec_t* original, vec_t* copy);
 
 /// @brief Copies all elements of other to the end of self. other is not modified and stays a
 ///     valid vec. Caller is responsible for ensuring self and other store the same datatype

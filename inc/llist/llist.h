@@ -37,27 +37,90 @@ typedef enum llist_status_t_ {
     LLIST_OK,
     LLIST_ERROR_ALLOCATION,
     LLIST_ERROR_BOUNDS,
-    LLIST_ERROR_NULL
+    LLIST_ERROR_NULL,
+    LLIST_ERROR_INVALID
 } llist_status_t;
 
+/// @brief initialize the given llist_t object
+/// @param self the llist to initialize
+/// @param element_size how large a single element is. use of sizeof(x) is recommended.
+/// @return LLIST_OK if initialization succeeded, LLIST_ERROR_NULL if a null pointer was given, 
+///     LLIST_ERROR_INVALID if element_size is zero
 llist_status_t llist_init(llist_t* self, size_t element_size);
 
+/// @brief releases resources used by this llist. Using the llist after this function is equivalent to using an
+///     uninitialized llist
+/// @param self the llist to destroy
+/// @return LLIST_OK if destruction succeeded, VEC_ERROR_NULL if a null pointer was given
 llist_status_t llist_destroy(llist_t* self);
 
 //TODO: deep copy, add all
 
+/// @brief return the number of elements in the llist
+/// @param self the llist to check
+/// @return the number of elements in the llist, or (size_t) -1 if a null pointer was given
 size_t llist_size(const llist_t* self);
+
+/// @brief check if the llist is empty
+/// @param self the llist to check
+/// @return true if the llist contains 0 elements, false if it contains at least 1 element or a null pointer was given
 bool llist_is_empty(const llist_t* self);
 
+/// @brief adds the element pointed to by source to the end of the given llist.
+/// @param self the llist to add to
+/// @param source a pointer to the element to add. Caller must guarantee element is valid until
+///     the function call returns
+/// @return LLIST_OK if adding the ellement succeeded, LLIST_ERROR_ALLOCATION if the creation of the new element failed
+///     or LLIST_ERROR_NULL if llist or source was NULL
 llist_status_t llist_push_back(llist_t* self, const void* source);
+
+/// @brief removes the last element from the vec and writes it to the location
+///     pointed to by destination. Shrinks the vec if it becomes empty enough
+/// @param self the llist to pop from
+/// @param destination a pointer to the location to write to. Caller must guarantee element is valid until
+///     the function call returns. May be null, in which case the popped value is lost.
+/// @return LLIST_ERROR_BOUNDS if there is no element to pop,
+///     LLIST_ERROR_NULL if llist is NULL,
+///     LLIST_OK otherwise
 llist_status_t llist_pop_back(llist_t* self, void* destination);
+
+/// @brief adds the element pointed to by source to the start of the given llist.
+/// @param self the llist to add to
+/// @param source a pointer to the element to add. Caller must guarantee element is valid until
+///     the function call returns
+/// @return LLIST_OK if adding the ellement succeeded, LLIST_ERROR_ALLOCATION if the creation of the new element failed
+///     or LLIST_ERROR_NULL if llist or source was NULL
 llist_status_t llist_push_front(llist_t* self, const void* source);
+
+/// @brief removes the last element from the vec and writes it to the location
+///     pointed to by destination. Shrinks the vec if it becomes empty enough
+/// @param self the llist to pop from
+/// @param destination a pointer to the location to write to. Caller must guarantee element is valid until
+///     the function call returns. May be null, in which case the popped value is lost.
+/// @return LLIST_ERROR_BOUNDS if there is no element to pop,
+///     LLIST_ERROR_NULL if llist is NULL,
+///     LLIST_OK otherwise
 llist_status_t llist_pop_front(llist_t* self, void* destination);
 
-//TODO insert, pop at index, clear
-
+/// @brief Reads the element at position index into buffer
+/// @param self the llist to read from
+/// @param index the position to read from. The first element is 0
+/// @param buffer where to write the value that has been read. Caller must
+///     guarantee that buffer is valid until the function call returns
+/// @return LLIST_OK if everything is fine, LLIST_ERROR_NULL if llist or destination is NULL
+///     or LLIST_ERROR_BOUNDS if index >= llist_size(.)
 llist_status_t llist_get(const llist_t* self, size_t index, void* destination);
+
+/// @brief Set the element at position index to the value pointed to by source
+/// @param self the llist to write to
+/// @param index the position to write to. The first element is 0
+/// @param buffer where the value to write is. Caller must
+///     guarantee that buffer is valid until the function call returns
+/// @return LLIST_OK if everything is fine, LLIST_ERROR_NULL if llist or source is NULL
+///     or LLIST_ERROR_BOUNDS if index >= llist_size(llist)
 llist_status_t llist_set(llist_t* self, size_t index, const void* source);
+
+//TODO insert, pop at index, clear
 
 llist_status_t llist_get_head(const llist_t* self, void* destination);
 llist_status_t llist_set_head(llist_t* self, const void* source);

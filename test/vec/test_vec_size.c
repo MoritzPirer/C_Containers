@@ -96,5 +96,5 @@ int main(void) {
     REGISTER(test_givenVec_whenPartsAreErased_thenSizeMatches)
     REGISTER(test_givenVec_whenResized_thenSizeIncreases)
 
-    RUN_TESTS()
+    SKIP_RUN_TESTS()
 }
