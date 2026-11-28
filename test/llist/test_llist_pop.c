@@ -4,7 +4,7 @@
 
 INIT_TEST_FILE()
 
-TEST(test_pop_back_givenNullList_whenCalled_thenReturnNull) {
+TEST(test_pop_back_givenNullList_thenReturnNull) {
     int destination = 0;
 
     ASSERT_EQUAL(LLIST_ERROR_NULL, llist_pop_back(NULL, &destination), "pop_back should fail if llist is null");
@@ -12,7 +12,7 @@ TEST(test_pop_back_givenNullList_whenCalled_thenReturnNull) {
     return 0;
 }
 
-TEST(test_pop_back_givenEmptyList_whenCalled_thenReturnBounds) {
+TEST(test_pop_back_givenEmptyList_thenReturnBounds) {
     llist_t list;
     llist_init(&list, sizeof(int));
 
@@ -24,7 +24,7 @@ TEST(test_pop_back_givenEmptyList_whenCalled_thenReturnBounds) {
     return 0;
 }
 
-TEST(test_pop_back_givenSingleElement_whenCalled_thenReturnElement) {
+TEST(test_pop_back_givenSingleElement_thenReturnElement) {
     llist_t list;
     llist_init(&list, sizeof(int));
 
@@ -40,7 +40,7 @@ TEST(test_pop_back_givenSingleElement_whenCalled_thenReturnElement) {
     return 0;
 }
 
-TEST(test_pop_back_givenMultipleElements_whenCalled_thenReturnLastElement) {
+TEST(test_pop_back_givenMultipleElements_thenReturnLastElement) {
     llist_t list;
     llist_init(&list, sizeof(int));
 
@@ -79,7 +79,7 @@ TEST(test_pop_back_givenMultipleElements_whenRepeatedlyCalled_thenReturnElements
     return 0;
 }
 
-TEST(test_pop_front_givenNullList_whenCalled_thenReturnNull) {
+TEST(test_pop_front_givenNullList_thenReturnNull) {
     int destination = 0;
 
     ASSERT_EQUAL(LLIST_ERROR_NULL, llist_pop_front(NULL, &destination), "pop_front should fail for null llist");
@@ -87,7 +87,7 @@ TEST(test_pop_front_givenNullList_whenCalled_thenReturnNull) {
     return 0;
 }
 
-TEST(test_pop_front_givenEmptyList_whenCalled_thenReturnBounds) {
+TEST(test_pop_front_givenEmptyList_thenReturnBounds) {
     llist_t list;
     llist_init(&list, sizeof(int));
 
@@ -98,7 +98,7 @@ TEST(test_pop_front_givenEmptyList_whenCalled_thenReturnBounds) {
     return 0;
 }
 
-TEST(test_pop_front_givenSingleElement_whenCalled_thenReturnElement) {
+TEST(test_pop_front_givenSingleElement_thenReturnElement) {
     llist_t list;
     llist_init(&list, sizeof(int));
 
@@ -114,7 +114,7 @@ TEST(test_pop_front_givenSingleElement_whenCalled_thenReturnElement) {
     return 0;
 }
 
-TEST(test_pop_front_givenMultipleElements_whenCalled_thenReturnFirstElement) {
+TEST(test_pop_front_givenMultipleElements_thenReturnFirstElement) {
     llist_t list;
     llist_init(&list, sizeof(int));
 
@@ -152,7 +152,7 @@ TEST(test_pop_front_givenMultipleElements_whenRepeatedlyCalled_thenReturnElement
     return 0;
 }
 
-TEST(test_pop_back_givenStructElements_whenCalled_thenReturnCorrectElement) {
+TEST(test_pop_back_givenStructElements_thenReturnCorrectElement) {
     typedef struct {
         int id;
         double value;
@@ -180,7 +180,7 @@ TEST(test_pop_back_givenStructElements_whenCalled_thenReturnCorrectElement) {
     return 0;
 }
 
-TEST(test_pop_front_givenStructElements_whenCalled_thenReturnCorrectElement) {
+TEST(test_pop_front_givenStructElements_thenReturnCorrectElement) {
     typedef struct {
         int id;
         double value;
@@ -210,22 +210,22 @@ TEST(test_pop_front_givenStructElements_whenCalled_thenReturnCorrectElement) {
 
 int main(void) {
     // Pop back
-    REGISTER(test_pop_back_givenNullList_whenCalled_thenReturnNull)
-    REGISTER(test_pop_back_givenEmptyList_whenCalled_thenReturnBounds)
-    REGISTER(test_pop_back_givenSingleElement_whenCalled_thenReturnElement)
-    REGISTER(test_pop_back_givenMultipleElements_whenCalled_thenReturnLastElement)
+    REGISTER(test_pop_back_givenNullList_thenReturnNull)
+    REGISTER(test_pop_back_givenEmptyList_thenReturnBounds)
+    REGISTER(test_pop_back_givenSingleElement_thenReturnElement)
+    REGISTER(test_pop_back_givenMultipleElements_thenReturnLastElement)
     REGISTER(test_pop_back_givenMultipleElements_whenRepeatedlyCalled_thenReturnElementsInReverseOrder)
 
     // Pop front
-    REGISTER(test_pop_front_givenNullList_whenCalled_thenReturnNull)
-    REGISTER(test_pop_front_givenEmptyList_whenCalled_thenReturnBounds)
-    REGISTER(test_pop_front_givenSingleElement_whenCalled_thenReturnElement)
-    REGISTER(test_pop_front_givenMultipleElements_whenCalled_thenReturnFirstElement)
+    REGISTER(test_pop_front_givenNullList_thenReturnNull)
+    REGISTER(test_pop_front_givenEmptyList_thenReturnBounds)
+    REGISTER(test_pop_front_givenSingleElement_thenReturnElement)
+    REGISTER(test_pop_front_givenMultipleElements_thenReturnFirstElement)
     REGISTER(test_pop_front_givenMultipleElements_whenRepeatedlyCalled_thenReturnElementsInForwardOrder)
 
     // Different element types
-    REGISTER(test_pop_back_givenStructElements_whenCalled_thenReturnCorrectElement)
-    REGISTER(test_pop_front_givenStructElements_whenCalled_thenReturnCorrectElement)
+    REGISTER(test_pop_back_givenStructElements_thenReturnCorrectElement)
+    REGISTER(test_pop_front_givenStructElements_thenReturnCorrectElement)
 
     RUN_TESTS()
 }

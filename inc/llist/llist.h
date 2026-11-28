@@ -107,6 +107,22 @@ llist_status_t llist_set(llist_t* self, size_t index, const void* source);
 
 //TODO insert, pop at index, clear
 
+/// @brief remove the element at the given index. If destinantion is not null, the value at the index is written to destination.
+/// @param self the llist to pop from
+/// @param index the index to pop. must be 0 <= x < size
+/// @param destination a buffer to write the popped value to, or NULL
+/// @return LLIST_OK if popping succeeded, LLIST_ERROR_NULL if self was null, LLIST_ERROR_BOUNDS
+///     if the index was out of range
+llist_status_t llist_pop(llist_t* self, size_t index, void* destination);
+
+/// @brief insert the element pointed to by source at index.
+/// @param self the llist to insert to
+/// @param index the index to insert at. must be 0 <= x <= size
+/// @param source a buffer to read the value to insert from
+/// @return LLIST_OK if insertion succede, LLIST_ERROR_NULL if self or source was null, LLIST_ERROR_BOUNDS if index
+///     was out of range, LIST_ERROR_ALLOCATION if no memory could be allocated for the new element
+llist_status_t llist_insert(llist_t* self, size_t index, const void* source);
+
 /// @brief reads the element at index 0 into destination, equivalent to llist_get(self, 0, destination)
 /// @param self the llist to read from
 /// @param destination where to write the value to. Caller must guarantee that the buffer is valid until the function
